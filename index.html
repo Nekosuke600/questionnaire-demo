@@ -1,0 +1,55 @@
+<style>.hidden{display:none;}<style>.btn-area{margin-top:20px;}
+<style>button {padding:8px 18px;
+cursor:pointer;background-color: #123456;
+  color: #000000;
+  border: none;
+  border-radius: 6px;}
+body {
+  background-color: #BD7D44; /
+}
+input { color: #000000; background-color: #1C42FD; }</style>
+<!-- 画面1：入力画面 -->
+<div id="screen1">
+  <h1>質問状</h1>
+<p>この質問状は実験です。<br>全ての質問に回答していただく必要がございます。<br>回答いただいた内容は、アップデートに必要な内容にのみ使用いたします。<br>ご不明な点がございましたら、お近くの係員へご連絡ください。<br>なお、詐欺ではございません。「詐欺だ！」と思ったら、電話でもかけてください対応いたします。<br>では質問を始めます。</p>
+  <p>1 あなたの住所を教えてください</p>
+<input type="text" placeholder="1 ここに入力">
+<p>2 あなたのスマートフォン、又は携帯電話の番号を教えてください。</p>
+<input type="text" placeholder="2 ここに入力">
+<p>3 あなたが好意を寄せている人間の名前を、お答えください。いない場合は、好きなタイプでも書いとけください。</p>
+<input type="text" placeholder="3 ここに入力">
+<p>4 あなたの、二学期の成績をお答えください。成績とは、全ての数字を足したものとします。</p>
+<input type="text" placeholder="4 ここに入力">
+<p>以上で質問は終わりです。下の確認ボタンを、忘れずにお押しください。<br>その後、画面に言葉が表示されますのでそれをLINEとかで送っとけください。<br>ご協力ありがとうございました。</p>
+<br>
+ <div class="btn-area">
+    <button id="confirmBtn" type="button">確認</button>
+  </div>
+</div>
+
+<!-- 画面2：確認後の画面（送信はしない） -->
+<div id="screen2" class="hidden">
+  <h1>検証終了</h1>
+    <p>検証が終了いたしました。<br>下に表示されている言葉をLINEとかで送っときやがれください。</p>
+  <p>気付いてないと思ってる？</p>
+  <div class="btn-area">
+    <button id="backBtn" type="button">戻る</button>
+  </div>
+</div>
+  
+<script>
+  const screen1 = document.getElementById("screen1");
+  const screen2 = document.getElementById("screen2");
+  const confirmBtn = document.getElementById("confirmBtn");
+  const backBtn = document.getElementById("backBtn");
+
+  confirmBtn.addEventListener("click", () => {
+    screen1.classList.add("hidden");
+    screen2.classList.remove("hidden");
+  });
+
+  backBtn.addEventListener("click", () => {
+    screen2.classList.add("hidden");
+    screen1.classList.remove("hidden");
+  });
+</script>
